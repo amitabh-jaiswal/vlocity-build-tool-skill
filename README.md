@@ -66,7 +66,7 @@ vlocity-build-tool/
 ## Installation
 
 ```bash
-git clone https://github.com/amitabh-jaiswal/vlocity-build-tool.git ~/.claude/skills/vlocity-build-tool
+git clone https://github.com/amitabh-jaiswal/vlocity-build-tool-skill.git ~/.claude/skills/vlocity-build-tool
 ```
 
 Restart your Claude Code session — the skill activates automatically.
