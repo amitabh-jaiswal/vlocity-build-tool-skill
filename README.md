@@ -1,6 +1,6 @@
 # vlocity-build-tool
 
-A [Claude Code](https://claude.ai/code) skill for Vlocity / OmniStudio DataPack CI/CD workflows.
+An AI assistant skill for Vlocity / OmniStudio DataPack CI/CD workflows. Works with Claude Code, Cursor, Codex, and Antigravity.
 
 Automatically activates when you mention `vlocity`, `DataPack`, `packExport`, `OmniScript`, `DataRaptor`, `FlexCard`, `IntegrationProcedure`, `VlocityCard`, or any related term.
 
@@ -65,23 +65,42 @@ vlocity-build-tool/
 
 ## Installation
 
+### Via skills.sh (recommended)
+
+```bash
+npx skills add amitabh-jaiswal/vlocity-build-tool-skill
+```
+
+### Manual — Claude Code
+
 ```bash
 git clone https://github.com/amitabh-jaiswal/vlocity-build-tool-skill.git ~/.claude/skills/vlocity-build-tool
 ```
 
-Restart your Claude Code session — the skill activates automatically.
+### Manual — Codex
+
+```bash
+git clone https://github.com/amitabh-jaiswal/vlocity-build-tool-skill.git ~/.codex/skills/vlocity-build-tool
+```
+
+### Manual — Cursor / Antigravity (shared path)
+
+```bash
+git clone https://github.com/amitabh-jaiswal/vlocity-build-tool-skill.git ~/.agents/skills/vlocity-build-tool
+```
+
+Restart your AI assistant session after installing — the skill activates automatically.
 
 ### Update to latest version
 
 ```bash
-cd ~/.claude/skills/vlocity-build-tool && git pull
+cd <install-path>/vlocity-build-tool && git pull
 ```
 
 ---
 
 ## Requirements
 
-- [Claude Code](https://claude.ai/code)
 - Node.js 14+
 - `vlocity` npm package: `npm install -g vlocity`
 - Salesforce CLI (`sf`): [Install guide](https://developer.salesforce.com/tools/salesforcecli)
@@ -100,7 +119,7 @@ Once installed, just describe what you need in plain language:
 
 > "I'm getting 'Duplicate Results found' — how do I fix it?"
 
-Claude will ask the right questions (org, project path, dependency depth, version filter) and generate the correct job file and command.
+Your AI assistant will ask the right questions (org, project path, dependency depth, version filter) and generate the correct job file and command.
 
 ---
 

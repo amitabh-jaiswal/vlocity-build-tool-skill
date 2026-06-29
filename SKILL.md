@@ -409,12 +409,12 @@ npm list -g vlocity
 ## Skill Enhancement
 
 This skill grows with your usage. Trigger an enhancement by saying:
-- **"Add this to the vlocity skill"** — Claude appends to the right reference file
-- **"Remember this error pattern"** — Claude adds to `errors/errors.json` + `errors-index.md`
-- **"Save this as a vlocity template"** — Claude adds a new file to `assets/`
+- **"Add this to the vlocity skill"** — your AI assistant appends to the right reference file
+- **"Remember this error pattern"** — your AI assistant adds to `errors/errors.json` + `errors-index.md`
+- **"Save this as a vlocity template"** — your AI assistant adds a new file to `assets/`
 - **"Update the vlocity skill with what we just found"** — general-purpose update
 
 Every enhancement is logged with a timestamp in `CHANGELOG.md` at the skill root.
 
-**Error catalog for external tools:** `~/.claude/skills/vlocity-build-tool/errors/errors.json`
+**Error catalog for external tools:** `~/.agents/skills/vlocity-build-tool/errors/errors.json`
 Parse this file to match error strings and retrieve exact fix commands programmatically.

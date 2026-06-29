@@ -1,0 +1,11 @@
+{
+  "name": "vlocity-build-tool",
+  "description": "Claude Code skill for Vlocity / OmniStudio DataPack CI/CD — packExport, packDeploy, SOQL query builder, version-aware exports for OmniScript, IntegrationProcedure, and FlexCard.",
+  "skills": [
+    {
+      "name": "vlocity-build-tool",
+      "path": ".",
+      "description": "Drive the vlocity_build CLI for full DataPack lifecycle management across Salesforce orgs."
+    }
+  ]
+}
