@@ -1,0 +1,170 @@
+[
+  {
+    "id": "ERR-001",
+    "pattern": "Duplicate Results found for * WHERE *",
+    "category": "global-key",
+    "severity": "blocking",
+    "cause": "Multiple records in the org share the same GlobalKey__c value. Vlocity triggers were likely off when records were created, allowing duplicates.",
+    "fix_commands": [
+      "vlocity -sfdx.username {org} -job {jobfile} cleanOrgData"
+    ],
+    "verification": "Re-run packExport or packDeploy — the duplicate error should not recur.",
+    "added": "2026-06-26",
+    "source": "vlocity_build README"
+  },
+  {
+    "id": "ERR-002",
+    "pattern": "No match found for *.* = *",
+    "category": "matching-key",
+    "severity": "blocking",
+    "cause": "A DataPack references another record (dependency) that does not exist in the target org yet.",
+    "fix_commands": [
+      "vlocity -sfdx.username {org} -job {jobfile} packDeploy (deploy missing dependency first)",
+      "vlocity -sfdx.username {org} -job {jobfile} packRetry"
+    ],
+    "verification": "packRetry completes without the same error.",
+    "added": "2026-06-26",
+    "source": "vlocity_build README"
+  },
+  {
+    "id": "ERR-003",
+    "pattern": "Multiple Imported Records will incorrectly create the same Salesforce Record",
+    "category": "data-integrity",
+    "severity": "blocking",
+    "cause": "Source org contains duplicate records with the same matching key values. Both were captured during export.",
+    "fix_commands": [
+      "Remove duplicate from source org manually",
+      "vlocity -sfdx.username {source_org} -job {jobfile} packExport (re-export clean data)",
+      "vlocity -sfdx.username {org} -job {jobfile} packDeploy"
+    ],
+    "verification": "Deploy completes without the collision error.",
+    "added": "2026-06-26",
+    "source": "vlocity_build README"
+  },
+  {
+    "id": "ERR-004",
+    "pattern": "Not Found*",
+    "category": "dependency",
+    "severity": "blocking",
+    "cause": "During export, a referenced object was not found in the source org. It may have been deleted or renamed.",
+    "fix_commands": [
+      "Fix or restore the referenced object in the source org",
+      "vlocity -sfdx.username {source_org} -job {jobfile} packExport"
+    ],
+    "verification": "Export completes without Not Found errors.",
+    "added": "2026-06-26",
+    "source": "vlocity_build README"
+  },
+  {
+    "id": "ERR-005",
+    "pattern": "*Duplicate GlobalKey*",
+    "category": "global-key",
+    "severity": "blocking",
+    "cause": "Two local JSON files contain identical GlobalKey values, likely from a botched export or manual copy.",
+    "fix_commands": [
+      "vlocity -sfdx.username {org} -job {jobfile} validateLocalData --fixLocalGlobalKeys"
+    ],
+    "verification": "Run validateLocalData (without --fixLocalGlobalKeys) — no issues reported.",
+    "added": "2026-06-26",
+    "source": "vlocity_build README"
+  },
+  {
+    "id": "ERR-006",
+    "pattern": "*Stale object reference*not found*",
+    "category": "dependency",
+    "severity": "warning",
+    "cause": "The local project references a DataPack that was deleted or renamed. Local folder structure is out of sync.",
+    "fix_commands": [
+      "vlocity -sfdx.username {org} -job {jobfile} checkStaleObjects",
+      "vlocity -sfdx.username {org} -job {jobfile} refreshProject"
+    ],
+    "verification": "checkStaleObjects reports no stale references.",
+    "added": "2026-06-26",
+    "source": "vlocity_build README"
+  },
+  {
+    "id": "ERR-007",
+    "pattern": "*Error activating LWC*",
+    "category": "lwc",
+    "severity": "warning",
+    "cause": "Puppeteer cannot launch Chrome, or the LWC compiler version is incompatible with the org's managed package version.",
+    "fix_commands": [
+      "Add ignoreLWCActivationOS: true to job file",
+      "Add keepOSActiveWhenLWCDeploymentFails: true to job file",
+      "Add lwcCompilerVersion: '900.469' to job file (pin to matching version)",
+      "Add puppeteerExecutablePath: /path/to/chrome to job file"
+    ],
+    "verification": "Deploy completes; OmniScripts are active in org.",
+    "added": "2026-06-26",
+    "source": "vlocity_build README"
+  },
+  {
+    "id": "ERR-008",
+    "pattern": "INVALID_SESSION_ID",
+    "category": "auth",
+    "severity": "blocking",
+    "cause": "Salesforce session expired during a long-running export or deploy job.",
+    "fix_commands": [
+      "sf org login web --alias {org}",
+      "vlocity -sfdx.username {org} -job {jobfile} packContinue"
+    ],
+    "verification": "Job resumes and completes without auth errors.",
+    "added": "2026-06-26",
+    "source": "vlocity_build README"
+  },
+  {
+    "id": "ERR-009",
+    "pattern": "Session expired or invalid",
+    "category": "auth",
+    "severity": "blocking",
+    "cause": "Salesforce session expired or the accessToken is invalid.",
+    "fix_commands": [
+      "sf org login web --alias {org}",
+      "vlocity -sfdx.username {org} -job {jobfile} packContinue"
+    ],
+    "verification": "Job resumes and completes.",
+    "added": "2026-06-26",
+    "source": "vlocity_build README"
+  },
+  {
+    "id": "ERR-010",
+    "pattern": "ECONNREFUSED*",
+    "category": "network",
+    "severity": "blocking",
+    "cause": "Corporate proxy not configured. The tool cannot reach Salesforce endpoints.",
+    "fix_commands": [
+      "Add sf.httpProxy = http://proxyhost:port to {propertyfile}"
+    ],
+    "verification": "Command runs without connection errors.",
+    "added": "2026-06-26",
+    "source": "vlocity_build README"
+  },
+  {
+    "id": "ERR-011",
+    "pattern": "connect ETIMEDOUT*",
+    "category": "network",
+    "severity": "blocking",
+    "cause": "Network timeout reaching Salesforce — often proxy or firewall related.",
+    "fix_commands": [
+      "Add sf.httpProxy = http://proxyhost:port to {propertyfile}",
+      "vlocity -sfdx.username {org} -job {jobfile} packContinue (after fixing proxy)"
+    ],
+    "verification": "Command runs without timeout errors.",
+    "added": "2026-06-26",
+    "source": "vlocity_build README"
+  },
+  {
+    "id": "ERR-012",
+    "pattern": "*required field missing on * in VlocityMatchingKey*",
+    "category": "matching-key",
+    "severity": "blocking",
+    "cause": "The org's VlocityMatchingKey__mdt custom metadata references a field that does not exist on the SObject (e.g. a field was renamed or package downgraded).",
+    "fix_commands": [
+      "In org Setup, update the VlocityMatchingKey__mdt record for the affected SObject to reference the correct field name",
+      "vlocity -sfdx.username {org} -job {jobfile} packRetry"
+    ],
+    "verification": "packRetry completes without matching key errors.",
+    "added": "2026-06-26",
+    "source": "vlocity_build README"
+  }
+]

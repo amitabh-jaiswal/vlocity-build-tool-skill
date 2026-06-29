@@ -1,0 +1,53 @@
+# Vlocity Export Job Template
+# Usage: vlocity -sfdx.username <alias> -job job-export-template.yaml packExport
+
+projectPath: ./vlocity          # path where DataPacks will be exported to
+
+# ── What to export ───────────────────────────────────────────────
+# Option 1: Export by predefined type names (most common)
+queries:
+  - DataRaptor
+  - OmniScript
+  - IntegrationProcedure
+  - FlexCard
+  # Uncomment as needed:
+  # - VlocityCard
+  # - Product2
+  # - Catalog
+  # - CalculationMatrix
+  # - CalculationProcedure
+  # - AttributeCategory
+  # - DocumentTemplate
+  # - VlocityUITemplate
+  # - Rule
+  # - Promotion
+  # - Offer
+
+# Option 2: Export by SOQL (comment out the queries block above and use this)
+# queries:
+#   - VlocityDataPackType: DataRaptor
+#     query: Select Id from %vlocity_namespace%__DRBundle__c where Name LIKE '%Migration'
+#   - VlocityDataPackType: OmniScript       # Active versions only (recommended)
+#     query: >
+#       Select Id from %vlocity_namespace%__OmniScript__c
+#       where %vlocity_namespace%__Type__c = 'MACD'
+#       AND %vlocity_namespace%__IsActive__c = true
+#   - VlocityDataPackType: VlocityCard      # Active version only (always add Active__c filter)
+#     query: >
+#       Select Id from %vlocity_namespace%__VlocityCard__c
+#       where Name = 'cpq-header' AND %vlocity_namespace%__Active__c = true
+# See references/soql-builder.md for per-type fields + version options A-E
+
+# ── Specific items only (manifest) ───────────────────────────────
+# Uncomment to export only explicitly listed DataPacks:
+# manifest:
+#   - DataRaptor/GetQuoteLineItems
+#   - OmniScript/MACD_Move_English
+#   - Product2/7e0b4fa5-4290-d439-ba96-f1a1c3708b0b
+# manifestOnly: true     # ONLY these items, no extras
+
+# ── Dependency control ───────────────────────────────────────────
+maxDepth: -1             # -1 = all dependencies | 0 = none | N = depth limit
+
+# ── Performance ──────────────────────────────────────────────────
+defaultMaxParallel: 1    # number of parallel export processes (keep at 1 unless advised)

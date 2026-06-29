@@ -1,0 +1,39 @@
+# Vlocity Deploy Job Template
+# Usage: vlocity -sfdx.username <alias> -job job-deploy-template.yaml packDeploy
+
+projectPath: ./vlocity          # path containing the DataPacks to deploy
+
+# ── Core deploy settings ─────────────────────────────────────────
+activate: true                  # activate all items after import
+maximumDeployCount: 1000        # max DataPacks per batch
+autoUpdateSettings: true        # run packUpdateSettings before deploy
+useVlocityTriggers: true        # keep Vlocity triggers on during deploy
+
+# ── Scope control ────────────────────────────────────────────────
+# Deploy only what changed vs the target org (for CI pipelines):
+gitCheck: false                 # set to true for git-hash-based differential deploy
+# gitCheckKey: DataRaptor       # scope gitCheck to one type/folder
+
+# Deploy only specific items:
+# manifest:
+#   - DataRaptor/GetQuoteLineItems
+#   - OmniScript/MACD_Move_English
+# manifestOnly: true
+
+# ── Error handling ───────────────────────────────────────────────
+supportForceDeploy: false       # true = deploy even if parent DataPack failed
+ignoreAllErrors: false          # true = continue past errors (not recommended for prod)
+
+# ── LWC compilation ──────────────────────────────────────────────
+puppeteerHeadless: true
+keepOSActiveWhenLWCDeploymentFails: true  # keep active even if LWC compile fails
+# ignoreLWCActivationOS: false             # set true to skip OmniScript LWC compile
+# ignoreLWCActivationCards: false          # set true to skip FlexCard LWC compile
+# lwcCompilerVersion: "900.469"            # pin specific compiler version if needed
+# puppeteerExecutablePath: /usr/bin/google-chrome  # custom Chrome binary path
+
+# ── Apex hooks (run Apex before/after deploy) ────────────────────
+# preJobApex:
+#   Deploy: DeactivateTemplatesAndLayouts.cls
+# postStepApex:
+#   Deploy: EPCProductJSONUpdate.cls

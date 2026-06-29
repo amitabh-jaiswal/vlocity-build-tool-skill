@@ -1,0 +1,25 @@
+# Vlocity Build Properties Template
+# Copy and rename per environment: build_source.properties, build_target.properties, etc.
+# Usage: vlocity -propertyfile build_source.properties -job Export.yaml packExport
+
+# ── Authentication ───────────────────────────────────────────────
+sf.username  = user@orgalias.com
+sf.password  = PasswordPlusSecurityToken
+
+# Login URL:
+#   Production:  https://login.salesforce.com
+#   Sandbox:     https://test.salesforce.com
+#   My domain:   https://mycompany.my.salesforce.com
+sf.loginUrl  = https://login.salesforce.com
+
+# ── Proxy (uncomment if behind corporate proxy) ──────────────────
+# sf.httpProxy = http://proxyhost:port
+# sf.httpProxy = http://username:password@proxyhost:port
+
+# ── NOTES ────────────────────────────────────────────────────────
+# Preferred auth method is -sfdx.username (no stored credentials):
+#   vlocity -sfdx.username <alias> -job Export.yaml packExport
+#
+# Use this property file only when sf CLI org auth is not available.
+# Never commit this file to git if it contains real credentials.
+# Add build_*.properties to your .gitignore.
